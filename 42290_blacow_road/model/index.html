@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blacow Road addition</title>
+<meta name="claude:search" content="Interactive 3D walkthrough of a home addition at Blacow Road, built to the plan dimensions. Play or scrub an eight-step construction sequence covering foundation, framing, new tile roof, opened entry wall and relocated laundry, then orbit the finished house or walk inside. Switch roof design, tile and time of day. Also: architectural visualization, remodel preview, dollhouse view.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#1d2022);--ink:light-dark(#1e2224,#f1f1ee);--mute:light-dark(#596064,#b1b7b9);--line:light-dark(#dcdeda,#3a3f42);--acc:light-dark(#b0461f,#ec8258);--soft:light-dark(#eeefeb,#2a2e31);--on:light-dark(#1e2224,#f1f1ee);--onink:light-dark(#fff,#1e2224)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:500 15px/1.45 Figtree,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}#stage{position:relative;overflow:hidden;background:#b9c6cf}#c{display:block;width:100%;height:100%;touch-action:none}
+#fade{position:absolute;inset:0;background:#e9e8e4;opacity:0;pointer-events:none;transition:opacity .25s}#fade.on{opacity:1}
+.card{position:absolute;background:var(--bg);border-radius:10px;box-shadow:0 1px 2px #0002,0 8px 28px #0002}
+#title{left:16px;top:16px;padding:14px 18px 15px;max-width:340px}h1{font-size:24px;line-height:1.1;margin:0 0 5px;font-weight:700;letter-spacing:-.015em}#title p{margin:0;color:var(--mute);font-size:14px}
+body[data-mode=cut] #title p{display:none}#panel{right:16px;top:16px;width:252px;padding:16px;display:grid;gap:15px}#panel h2{font-size:14px;font-weight:600;margin:0 0 7px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:8px;padding:3px}.seg button{min-height:38px;border-radius:6px;font-size:14px;font-weight:600;color:var(--mute)}.seg [aria-pressed=true]{background:var(--on);color:var(--onink)}
+#tiles{display:grid;gap:2px}#tiles button{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 8px;border-radius:7px;font-size:14px;text-align:left}#tiles [aria-pressed=true]{background:var(--soft);font-weight:700}.sw{width:30px;height:22px;border-radius:4px;flex:none}.charcoal{background:repeating-linear-gradient(0deg,#4a4e52 0 9px,#2f3235 9px 11px)}.clay{background:repeating-linear-gradient(90deg,#c9724b 0 5px,#8f4428 5px 8px)}.sand{background:repeating-linear-gradient(0deg,#b09b83 0 9px,#7f6d59 9px 11px)}
+#roofnote{margin:8px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+.line{min-height:42px;border:1.5px solid var(--line);border-radius:8px;font-size:14px;font-weight:600;padding:0 12px}.line[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}
+.two{display:grid;gap:8px}#opt{display:none}
+#photo{left:16px;bottom:74px;width:186px;padding:6px;text-align:left;font-size:13px;line-height:1.3}#photo img{display:block;width:100%;height:112px;object-fit:cover;border-radius:6px;margin-bottom:6px}#photo span{display:block;padding:0 4px 3px;font-weight:600}
+#views{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:7px;overflow-x:auto;padding:4px 16px;scrollbar-width:none;justify-content:safe center}#views button{flex:none;min-height:42px;padding:0 16px;border-radius:21px;background:var(--bg);font-weight:600;font-size:14px;box-shadow:0 1px 6px #0003}#views [aria-pressed=true]{background:var(--on);color:var(--onink)}
+#bar{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1.9fr);gap:22px;align-items:center;padding:13px max(16px,env(safe-area-inset-right)) 13px max(16px,env(safe-area-inset-left));background:var(--bg);border-top:1px solid var(--line)}
+#play{min-height:50px;min-width:142px;padding:0 20px;border-radius:9px;background:var(--acc);color:light-dark(#fff,#1d1210);font-weight:700;font-size:16px}#now b{display:block;font-size:17px;line-height:1.2;font-weight:700}#now p{margin:2px 0 0;color:var(--mute);font-size:14px;line-height:1.35;min-height:4.05em}
+#steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}#steps button{position:relative;padding:17px 0 8px;font-size:13px;font-weight:600;color:var(--mute);text-align:left;min-height:46px;white-space:nowrap}#steps button::before,#steps i{content:"";position:absolute;left:0;top:7px;height:5px;border-radius:3px}#steps button::before{right:0;background:var(--line)}#steps i{background:var(--acc)}#steps [aria-current=step]{color:var(--ink)}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.lb{position:absolute;left:0;top:0;background:var(--bg);border-radius:6px;padding:4px 9px;font-size:13px;line-height:1.2;text-align:center;white-space:nowrap;box-shadow:0 1px 5px #0004}.lb b{font-weight:600;display:block}.lb span{color:var(--mute)}.lb.new{background:#b0461f;color:#fff}.lb.new b{font-weight:700}.lb.new span{color:#ffe9df}
+#walkhint{left:50%;top:16px;transform:translateX(-50%);padding:9px 15px;font-size:14px;white-space:nowrap}#pad{position:absolute;right:284px;bottom:78px;display:none;grid-template-columns:repeat(3,48px);gap:5px}body[data-mode=in] #pad{display:grid}#pad button{width:48px;height:48px;border-radius:9px;background:var(--bg);display:grid;place-items:center;box-shadow:0 1px 6px #0003;touch-action:none}#pad svg{width:20px;fill:currentColor}
+#load{position:absolute;inset:0;background:var(--bg);display:grid;place-content:center;gap:16px;padding:24px;transition:opacity .5s;z-index:5}.ready #load{opacity:0;pointer-events:none}#load strong{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em}#load div{height:5px;background:var(--line);border-radius:3px;width:min(340px,80vw)}#loadbar{display:block;height:100%;width:3%;background:var(--acc);border-radius:3px;transition:width .3s}#loadtxt{margin:0;color:var(--mute);max-width:340px}.err div{display:none}
+dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding:0;max-height:88vh;box-shadow:0 20px 80px #0006}dialog::backdrop{background:#0008}#notes{width:min(720px,94vw)}#notes>div{padding:26px 28px 30px}#notes h2{font-size:25px;line-height:1.1;margin:0 44px 6px 0;letter-spacing:-.015em}#notes h3{font-size:17px;margin:22px 0 6px}#notes p,#notes li{font-weight:400;font-size:15.5px;line-height:1.5}#notes p{margin:0 0 8px}#notes ul{margin:0;padding-left:19px}#notes li{margin:6px 0}.x{position:sticky;float:right;top:12px;margin:12px 12px 0 0;min-height:42px;padding:0 14px;border-radius:8px;background:var(--soft);font-weight:600;z-index:2}
+#big{max-width:min(900px,94vw)}#big img{display:block;max-width:100%;max-height:74vh;margin:auto}#big p{margin:0;padding:18px 20px;font-weight:600}
+@media(max-width:1040px){#bar{grid-template-columns:auto minmax(0,1fr);gap:8px 18px}#steps{grid-column:1/-1}}
+@media(max-width:860px),(max-height:740px){#opt{display:block;position:absolute;right:12px;top:12px;min-height:44px;padding:0 16px;border-radius:9px;background:var(--bg);font-weight:600;box-shadow:0 1px 6px #0003;z-index:3}#panel{right:12px;top:64px;display:none;max-height:calc(100% - 130px);overflow:auto;z-index:3}#panel.open{display:grid}#title{left:12px;top:12px;padding:10px 14px;max-width:calc(100% - 124px)}#title p{display:none}h1{font-size:19px;margin:0}#photo{left:12px;width:118px;bottom:68px;padding:5px}#photo img{height:72px;margin-bottom:4px}#views{padding-inline:12px;justify-content:start;bottom:10px}#walkhint{top:66px}#pad{right:12px}}
+@media(max-width:560px){#steps span{display:none}#steps button{min-height:30px;padding:0}#steps button::before,#steps i{top:12px;height:7px}#bar{padding-block:10px;gap:4px 14px}#play{min-width:0;padding:0 15px;font-size:15px}#now p{font-size:13.5px;min-height:6.75em}#pad{right:12px;bottom:68px;grid-template-columns:repeat(3,44px)}#pad button{width:44px;height:44px}#notes>div{padding:20px}}
+</style></head><body><div id="app"><main id="stage"><canvas id="c" aria-label="3D model of the house. Drag to turn, scroll or pinch to zoom."></canvas><div id="labels"></div>
+<header id="title" class="card"><h1>Blacow Road addition</h1><p>Drag to turn, scroll to zoom. Built to the plan dimensions and matched to the site photos.</p></header>
+<button id="opt" aria-expanded="false" aria-controls="panel">Options</button>
+<section id="panel" class="card" aria-label="Design options"><div><h2>Addition roof</h2><div class="seg"><button data-roof="T">Tile, 4:12</button><button data-roof="L">Stamped, 1:12</button></div><p id="roofnote"></p></div><div><h2>Roof tile</h2><div id="tiles"></div></div><div><h2>Time of day</h2><div class="seg"><button data-time="0">Day</button><button data-time="1">Dusk</button></div></div><div class="two"><button class="line" id="roofoff" aria-pressed="false">Lift the roof off</button><button class="line" id="notesbtn">What the plans say</button></div></section>
+<div id="walkhint" class="card" hidden>Drag to look. Move with the arrows.</div>
+<button id="photo" class="card" aria-haspopup="dialog" hidden><img alt=""><span></span></button>
+<div id="pad" aria-label="Walk"><i></i><button data-k="w" aria-label="Forward"><svg viewBox="0 0 20 20"><path d="M10 4l7 10H3z"/></svg></button><i></i><button data-k="a" aria-label="Left"><svg viewBox="0 0 20 20"><path d="M4 10l10-7v14z"/></svg></button><button data-k="s" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M10 16L3 6h14z"/></svg></button><button data-k="d" aria-label="Right"><svg viewBox="0 0 20 20"><path d="M16 10L6 17V3z"/></svg></button></div>
+<nav id="views" aria-label="Views"></nav><div id="fade"></div>
+<div id="load"><strong>Blacow Road addition</strong><div><i id="loadbar"></i></div><p id="loadtxt">Loading the model</p></div></main>
+<footer id="bar"><button id="play">Play the build</button><div id="now" aria-live="polite"><b id="stepname">Finished</b><p id="steptxt"></p></div><div id="steps" role="group" aria-label="Construction steps"></div></footer></div>
+<dialog id="notes" aria-labelledby="nh"><button class="x">Close</button><div><h2 id="nh">What the plans say, and what still needs an answer</h2>
+<h3>Settle before building</h3><ul><li><b>Tile on the addition.</b> The stamped roof plan (S-2.1) is a 1:12 slope with modified bitumen, 4 lb per sq ft maximum. Tile needs a steeper roof and usually weighs more than that. The tile version shown here uses the house's existing 4:12 pitch and needs revised engineering.</li><li><b>Tile on the existing house.</b> The plans don't include re-roofing it. The existing framing needs checking for the added weight.</li><li><b>The wall to the living room.</b> Sheet 4 removes the old entry door and labels the exterior walls around it to remain. The model opens the full 4 ft 5 in between the corner and the bath wall. Anything wider than the old door opening needs the engineer's approval.</li><li><b>Laundry closet size.</b> As drawn it is about 3 ft 4 in by 1 ft 9 in inside. A full-size stacked pair is about 27 in wide and 31 in deep, so it won't fit. The model makes the closet about 1 ft deeper and widens its door.</li><li><b>Porch.</b> Sheet 4 and the east elevation show a recessed porch. The structural sheets show a plain 19 by 22 ft rectangle with no porch. The model follows sheet 4.</li><li><b>Front bedroom door and bath.</b> Sheet 4 shows a new bedroom door into the living room. The structural sheets show solid wall there. The model follows sheet 4.</li></ul>
+<h3>Taken from the plans</h3><ul><li>Addition 19 ft by 22 ft, 415 sq ft, on new 12 by 18 in footings.</li><li>New windows 5 ft 2 in wide on the south wall and 4 ft 2 in on the east.</li><li>New half bath and relocated water heater in the old laundry space. Washer and dryer beside the hall bath.</li><li>Two bath windows and two bedroom windows closed in, with a new egress window on the east side.</li></ul>
+<h3>Assumed for the picture</h3><ul><li>Window sill heights, finishes, furniture, landscaping, neighboring houses, tile style and where the solar panels go back. The plans don't specify them.</li><li>Roof pitch comes from the surveyed ridge, about 12 ft 6 in above the floor. The old laundry's exact position comes from the photos and the relocation notes.</li></ul></div></dialog>
+<dialog id="big" aria-label="Job site photo"><button class="x">Close</button><p></p><img alt=""></dialog>
+<script>
+(function () {
+  var open = false;
+  try { open = sessionStorage.getItem("gbc42290") === "ok"; } catch (e) {}
+  if (!open) {
+    if (window.top === window) location.replace("../");
+    else document.documentElement.hidden = true;
+    return;
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && window.parent !== window) {
+      window.parent.postMessage({ type: "gbc-model-close" }, location.origin);
+    }
+  });
+  var s = document.createElement("script");
+  s.src = "app.js";
+  document.body.appendChild(s);
+})();
+</script></body></html>

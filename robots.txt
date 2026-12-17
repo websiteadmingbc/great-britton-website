@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /42290_blacow_road/
 Sitemap: https://greatbrittongc.com/sitemap.xml
