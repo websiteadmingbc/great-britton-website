@@ -34,7 +34,7 @@ dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding
 @media(max-width:860px),(max-height:740px){#opt{display:block;position:absolute;right:12px;top:12px;min-height:44px;padding:0 16px;border-radius:9px;background:var(--bg);font-weight:600;box-shadow:0 1px 6px #0003;z-index:3}#panel{right:12px;top:64px;display:none;max-height:calc(100% - 130px);overflow:auto;z-index:3}#panel.open{display:grid}#title{left:12px;top:12px;padding:10px 14px;max-width:calc(100% - 124px)}#title p{display:none}h1{font-size:19px;margin:0}#photo{left:12px;width:118px;bottom:68px;padding:5px}#photo img{height:72px;margin-bottom:4px}#views{padding-inline:12px;justify-content:start;bottom:10px}#walkhint{top:66px}#pad{right:12px}}
 @media(max-width:560px){#steps span{display:none}#steps button{min-height:30px;padding:0}#steps button::before,#steps i{top:12px;height:7px}#bar{padding-block:10px;gap:4px 14px}#play{min-width:0;padding:0 15px;font-size:15px}#now p{font-size:13.5px;min-height:6.75em}#pad{right:12px;bottom:68px;grid-template-columns:repeat(3,44px)}#pad button{width:44px;height:44px}#notes>div{padding:20px}}
 </style></head><body><div id="app"><main id="stage"><canvas id="c" aria-label="3D model of the house. Drag to turn, scroll or pinch to zoom."></canvas><div id="labels"></div>
-<header id="title" class="card"><h1>Blacow Road addition</h1><p>Drag to turn, scroll to zoom. Built to the plan dimensions and matched to the site photos.</p></header>
+<header id="title" class="card"><h1>Blacow Road addition</h1><p>Drag to turn, scroll to zoom. Built to the plan dimensions and matched to the site photos. <b>Model build doors14</b> — if you do not see “doors14”, you are not on the latest model file.</p></header>
 <button id="opt" aria-expanded="false" aria-controls="panel">Options</button>
 <section id="panel" class="card" aria-label="Design options"><div><h2>Addition roof</h2><div class="seg"><button data-roof="T">Tile, 4:12</button><button data-roof="L">Stamped, 1:12</button></div><p id="roofnote"></p></div><div><h2>Roof tile</h2><div id="tiles"></div></div><div><h2>Time of day</h2><div class="seg"><button data-time="0">Day</button><button data-time="1">Dusk</button></div></div><div class="two"><button class="line" id="roofoff" aria-pressed="false">Lift the roof off</button><button class="line" id="notesbtn">What the plans say</button></div></section>
 <div id="walkhint" class="card" hidden>Drag to look. Move with the arrows.</div>
@@ -64,7 +64,7 @@ dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding
       window.parent.postMessage({ type: "gbc-model-close" }, location.origin);
     }
   });
-  var modelV = new URLSearchParams(location.search).get("v") || "doors12";
+  var modelV = new URLSearchParams(location.search).get("v") || "doors14";
   var s = document.createElement("script");
   s.src = "app.js?v=" + modelV;
   s.onerror = function () {
