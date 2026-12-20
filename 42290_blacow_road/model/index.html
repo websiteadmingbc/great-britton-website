@@ -65,11 +65,11 @@ dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding
     }
   });
   var s = document.createElement("script");
-  s.src = "app.js?v=doors6";
+  s.src = "app.js?v=doors7";
   s.onerror = function () {
     var load = document.getElementById("load");
     var txt = document.getElementById("loadtxt");
-    if (txt) txt.textContent = "Could not load the 3D model file. Hard refresh the page, or open the presentation with ?r=doors6 in the address bar.";
+    if (txt) txt.textContent = "Could not load the 3D model file. Hard refresh the page, or open the presentation with ?r=doors7 in the address bar.";
     if (load) load.classList.add("err");
   };
   document.body.appendChild(s);

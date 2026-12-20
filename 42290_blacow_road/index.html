@@ -280,7 +280,7 @@ footer a:hover{text-decoration:underline}
   var input = document.getElementById("password");
   var error = document.getElementById("gate-error");
   var opened = false;
-  var MODEL_V = new URLSearchParams(location.search).get("r") || "doors6";
+  var MODEL_V = new URLSearchParams(location.search).get("r") || "doors7";
 
   function hex(buffer) {
     return Array.from(new Uint8Array(buffer)).map(function (b) {
@@ -289,16 +289,18 @@ footer a:hover{text-decoration:underline}
   }
 
   function unlock() {
-    if (opened) return;
+    var firstOpen = !opened;
     opened = true;
     try { sessionStorage.setItem(KEY, "ok"); } catch (e) {}
-    document.getElementById("site-photo").src = "model/photo-street.jpg";
+    if (firstOpen) {
+      document.getElementById("site-photo").src = "model/photo-street.jpg";
+      document.getElementById("pdf-frame").src = "estimate.pdf";
+      document.getElementById("pdf-download").href = "estimate.pdf";
+      document.getElementById("pdf-open").href = "estimate.pdf";
+      gate.hidden = true;
+      page.hidden = false;
+    }
     document.getElementById("model-frame").src = "model/?v=" + MODEL_V + "&embed=1";
-    document.getElementById("pdf-frame").src = "estimate.pdf";
-    document.getElementById("pdf-download").href = "estimate.pdf";
-    document.getElementById("pdf-open").href = "estimate.pdf";
-    gate.hidden = true;
-    page.hidden = false;
   }
 
   async function matches(value) {
@@ -310,6 +312,14 @@ footer a:hover{text-decoration:underline}
   try {
     if (sessionStorage.getItem(KEY) === "ok") unlock();
   } catch (e) {}
+
+  window.addEventListener("pageshow", function () {
+    try {
+      if (sessionStorage.getItem(KEY) === "ok" && opened) {
+        document.getElementById("model-frame").src = "model/?v=" + MODEL_V + "&embed=1";
+      }
+    } catch (e) {}
+  });
 
   var viewer = document.getElementById("viewer");
   var expandBtn = document.getElementById("model-expand");
