@@ -53,9 +53,10 @@ dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding
 (function () {
   var open = false;
   try { open = sessionStorage.getItem("gbc42290") === "ok"; } catch (e) {}
-  if (!open) {
+  var embedded = window.top !== window;
+  var embedParam = new URLSearchParams(location.search).get("embed") === "1";
+  if (!open && !embedded && !embedParam) {
     if (window.top === window) location.replace("../");
-    else document.documentElement.hidden = true;
     return;
   }
   document.addEventListener("keydown", function (event) {
@@ -64,7 +65,13 @@ dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding
     }
   });
   var s = document.createElement("script");
-  s.src = "app.js?v=doors5";
+  s.src = "app.js?v=doors6";
+  s.onerror = function () {
+    var load = document.getElementById("load");
+    var txt = document.getElementById("loadtxt");
+    if (txt) txt.textContent = "Could not load the 3D model file. Hard refresh the page, or open the presentation with ?r=doors6 in the address bar.";
+    if (load) load.classList.add("err");
+  };
   document.body.appendChild(s);
 })();
 </script></body></html>
