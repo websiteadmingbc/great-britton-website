@@ -280,6 +280,7 @@ footer a:hover{text-decoration:underline}
   var input = document.getElementById("password");
   var error = document.getElementById("gate-error");
   var opened = false;
+  var MODEL_V = new URLSearchParams(location.search).get("r") || "doors2";
 
   function hex(buffer) {
     return Array.from(new Uint8Array(buffer)).map(function (b) {
@@ -292,7 +293,7 @@ footer a:hover{text-decoration:underline}
     opened = true;
     try { sessionStorage.setItem(KEY, "ok"); } catch (e) {}
     document.getElementById("site-photo").src = "model/photo-street.jpg";
-    document.getElementById("model-frame").src = "model/?v=doors1";
+    document.getElementById("model-frame").src = "model/?v=" + MODEL_V;
     document.getElementById("pdf-frame").src = "estimate.pdf";
     document.getElementById("pdf-download").href = "estimate.pdf";
     document.getElementById("pdf-open").href = "estimate.pdf";
