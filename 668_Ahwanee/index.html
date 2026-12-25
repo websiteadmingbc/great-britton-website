@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>668 N Ahwanee Terrace — Project presentation | Great Britton Construction</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0c0d;--dark:#101315;--panel:#181b1c;--gold:#d8ad43;--cream:#eae6dc;--muted:#a4a7a5;--line:#3b3c38}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.6 "DM Sans",Arial,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;font-weight:800;letter-spacing:.3px;line-height:.95;margin:0}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase}
+.eyebrow:before{content:"";width:36px;height:2px;background:var(--gold)}
+
+#gate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(circle at 80% 0%,#3c321e 0%,transparent 42%),var(--ink)}
+#gate[hidden]{display:none}
+.gate-card{width:min(460px,100%);background:#121516;border:1px solid #3a3428;padding:36px 32px 32px}
+.gate-card img{width:220px;height:auto;margin-bottom:28px}
+.gate-card h1{font-size:clamp(42px,8vw,58px);margin:14px 0 10px}
+.gate-card p{margin:0;color:var(--muted);font-size:15px}
+.gate-form{display:grid;gap:12px;margin-top:26px}
+.gate-form label{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold)}
+.gate-form input{width:100%;height:52px;padding:0 14px;background:#0a0c0d;border:1px solid #4a4538;color:var(--cream);font:500 16px/1 "DM Sans",sans-serif}
+.gate-form input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.gate-form button{height:52px;border:0;background:var(--gold);color:#101213;font:800 13px/1 "DM Sans",sans-serif;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer}
+.gate-form button:hover{filter:brightness(1.06)}
+.gate-error{min-height:1.4em;margin:0;color:#e3b4a4;font-size:14px}
+.gate-fine{margin-top:22px;color:#7d827e;font-size:13px}
+
+#page[hidden]{display:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,12,13,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:22px;min-height:78px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{width:168px;height:auto}
+.top nav{margin-left:auto;display:flex;gap:22px}
+.top nav a{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;text-decoration:none;color:#eee}
+.top nav a:hover{color:var(--gold)}
+.lic{font-size:12px;color:#9aa09c;letter-spacing:.3px}
+
+.intro{padding:72px 0 36px}
+.intro h1{font-size:clamp(52px,6.4vw,86px);margin:16px 0 18px;max-width:14ch}
+.lede{margin:0;max-width:62ch;color:#c8cbc8;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fact{border:1px solid #4a4538;background:#141716;padding:8px 14px;font-size:14px}
+.fact b{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;letter-spacing:.4px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.step{background:var(--panel);border:1px solid var(--line);padding:22px 20px}
+.step span{color:var(--gold);font:800 12px "Barlow Condensed",Impact,sans-serif;letter-spacing:1.6px}
+.step h2{font-size:28px;margin:8px 0 8px;text-transform:none;letter-spacing:0;font-family:"Barlow Condensed",Impact,sans-serif}
+.step p{margin:0;color:#b7bbb8;font-size:14.5px}
+
+.model-sec{padding:28px 0 44px}
+.estimate{padding:28px 0 72px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(40px,5vw,64px)}
+.sec-head p{margin:0;max-width:46ch;color:var(--muted)}
+.frame{max-width:1180px;margin:14px auto 0;padding:8px;background:#121416;border:1px solid #454034}
+.frame-bar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.frame-toggle{min-height:40px;padding:0 16px;border:1px solid #b4a174;background:transparent;color:var(--cream);cursor:pointer;font:800 12px/1 "DM Sans",sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.frame-toggle:hover{background:var(--gold);border-color:var(--gold);color:#101213}
+.frame iframe{display:block;width:100%;height:clamp(560px,74vh,860px);border:0;border-radius:8px;background:#1d2022}
+.frame.is-open{position:fixed;inset:0;z-index:80;max-width:none;margin:0;padding:12px;border:0;display:flex;flex-direction:column;background:#0a0c0d}
+.frame.is-open .frame-bar{margin-bottom:10px}
+.frame.is-open .frame-toggle{background:var(--gold);border-color:var(--gold);color:#101213}
+.frame.is-open iframe{flex:1 1 auto;height:auto;min-height:0;border-radius:8px}
+body.model-open{overflow:hidden}
+
+.totals{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin:8px 0 22px}
+.total{background:#171a1b;border:1px solid var(--line);padding:22px 22px 18px}
+.total.main{background:#26231b;border-color:#6d5a32}
+.total span{display:block;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.total strong{display:block;margin-top:8px;font:800 clamp(36px,4vw,52px)/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.4px}
+.total em{display:block;margin-top:8px;font-style:normal;color:var(--muted);font-size:13px}
+.placeholder{background:#171a1b;border:1px solid var(--line);padding:28px 24px}
+.placeholder p{margin:0;color:#c8cbc8;max-width:68ch}
+
+.note{margin:16px 0 0;color:#b7bbb8;font-size:14.5px;max-width:78ch}
+
+footer{border-top:1px solid var(--line);padding:28px 0 36px;color:#8d938f;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--gold);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:900px){
+  .steps,.totals{grid-template-columns:1fr}
+  .lic{display:none}
+  .intro{padding-top:48px}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  .top .wrap{min-height:68px;gap:12px}
+  .brand img{width:132px}
+  .top nav{gap:12px}
+  .top nav a{font-size:11px;letter-spacing:1px}
+  .gate-card{padding:28px 20px}
+  .intro h1{font-size:46px}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="gate-card">
+    <img src="../assets/great-britton-logo.png" alt="Great Britton Construction" width="630" height="210">
+    <div class="eyebrow">Private project</div>
+    <h1>668 N Ahwanee Terrace</h1>
+    <p>Master bathroom remodel. Enter the password to open the presentation and estimate.</p>
+    <form class="gate-form" id="gate-form">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="off" required>
+      <p class="gate-error" id="gate-error" role="alert"></p>
+      <button type="submit">Open presentation</button>
+    </form>
+    <p class="gate-fine">Prepared for the property owner by Great Britton Construction · CSLB #1025488</p>
+  </div>
+</div>
+
+<div id="page" hidden>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#intro" aria-label="Great Britton Construction">
+        <img src="../assets/great-britton-logo.png" alt="" width="630" height="210">
+      </a>
+      <nav aria-label="On this page">
+        <a href="#intro">Intro</a>
+        <a href="#model">3D model</a>
+        <a href="#estimate">Estimate</a>
+      </nav>
+      <span class="lic">CSLB #1025488</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="intro">
+      <div class="wrap">
+        <div class="eyebrow">Prepared for the property owner</div>
+        <h1>Your remodel at 668 N Ahwanee Terrace.</h1>
+        <p class="lede">This page is the presentation for the master bathroom remodel at your home. It has three parts: a short introduction, an interactive model of the work, and the cost estimate.</p>
+        <div class="facts">
+          <span class="fact"><b>Walk-in shower</b> where the tub was</span>
+          <span class="fact"><b>Whirlpool tub</b> along the right wall</span>
+          <span class="fact"><b>72″ vanity</b> with two sinks</span>
+          <span class="fact"><b>Estimate</b> coming soon</span>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span>01</span>
+            <h2>What is proposed</h2>
+            <p>The tub and its partition come out. A walk-in shower, a whirlpool tub, a 72″ double vanity and a smart toilet go in. The room stays the same size.</p>
+          </article>
+          <article class="step">
+            <span>02</span>
+            <h2>Walk the model</h2>
+            <p>Orbit the dollhouse view or walk inside. Play the build from today to finished, compare before and after, turn on plan dimensions, and try finish options in the model.</p>
+          </article>
+          <article class="step">
+            <span>03</span>
+            <h2>Review the cost</h2>
+            <p>The estimate will be added to this page shortly. Until then, the model shows the scope of the work.</p>
+          </article>
+        </div>
+        <p class="note">The model lists items still to confirm, including the shower door, tile, and a few plan notes. Open each area in the model for that list. This presentation is for your review. It is not a contract.</p>
+      </div>
+    </section>
+
+    <section class="model-sec" id="model">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>3D presentation</h2>
+          <p>Orbit the bathroom, walk inside, and step through the remodel. The controls sit on the model itself. Full screen opens it larger.</p>
+        </div>
+        <div class="frame" id="viewer">
+          <div class="frame-bar">
+            <button type="button" class="frame-toggle" id="model-expand" aria-expanded="false" aria-controls="viewer">Full screen</button>
+          </div>
+          <iframe id="model-frame" title="Interactive 3D model of the Ahwanee Terrace master bath remodel"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="estimate" id="estimate">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Cost estimate</h2>
+          <p>Master bathroom remodel at 668 N Ahwanee Terrace. The estimate will be posted here shortly.</p>
+        </div>
+        <div class="totals">
+          <div class="total main"><span>Estimate total</span><strong>Coming soon</strong><em>Placeholder · not a contract</em></div>
+          <div class="total"><span>Labor</span><strong>—</strong></div>
+          <div class="total"><span>Materials</span><strong>—</strong></div>
+        </div>
+        <div class="placeholder">
+          <p>The cost estimate is not ready yet. When it is added, this section will show the total, the labor and materials split, and the full estimate.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>Great Britton Construction · CSLB #1025488<br>205 E Alma, Unit B4, San Jose, CA 95112</div>
+      <div><a href="tel:4087850257">(408) 785-0257</a><br>greatbrittongc.com</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var EXPECTED = "fb8afe22bf87fe50ce7cb30ad250665742726bbce49c9c6b241f652b4de61fed";
+  var KEY = "gbc668";
+  var gate = document.getElementById("gate");
+  var page = document.getElementById("page");
+  var form = document.getElementById("gate-form");
+  var input = document.getElementById("password");
+  var error = document.getElementById("gate-error");
+  var opened = false;
+  var MODEL_V = new URLSearchParams(location.search).get("r") || "ahwanee1";
+
+  function hex(buffer) {
+    return Array.from(new Uint8Array(buffer)).map(function (b) {
+      return b.toString(16).padStart(2, "0");
+    }).join("");
+  }
+
+  function unlock() {
+    var firstOpen = !opened;
+    opened = true;
+    try { sessionStorage.setItem(KEY, "ok"); } catch (e) {}
+    if (firstOpen) {
+      gate.hidden = true;
+      page.hidden = false;
+    }
+    document.getElementById("model-frame").src = "model/?v=" + MODEL_V + "&embed=1";
+  }
+
+  async function matches(value) {
+    var data = new TextEncoder().encode(value);
+    var digest = await crypto.subtle.digest("SHA-256", data);
+    return hex(digest) === EXPECTED;
+  }
+
+  try {
+    if (sessionStorage.getItem(KEY) === "ok") unlock();
+  } catch (e) {}
+
+  window.addEventListener("pageshow", function () {
+    try {
+      if (sessionStorage.getItem(KEY) === "ok" && opened) {
+        document.getElementById("model-frame").src = "model/?v=" + MODEL_V + "&embed=1";
+      }
+    } catch (e) {}
+  });
+
+  var viewer = document.getElementById("viewer");
+  var expandBtn = document.getElementById("model-expand");
+
+  function setExpanded(open) {
+    viewer.classList.toggle("is-open", open);
+    document.body.classList.toggle("model-open", open);
+    expandBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    expandBtn.textContent = open ? "Exit full screen" : "Full screen";
+  }
+
+  expandBtn.addEventListener("click", function () {
+    setExpanded(!viewer.classList.contains("is-open"));
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && viewer.classList.contains("is-open")) setExpanded(false);
+  });
+
+  window.addEventListener("message", function (event) {
+    if (event.origin !== location.origin) return;
+    if (event.data && event.data.type === "gbc-model-close" && viewer.classList.contains("is-open")) setExpanded(false);
+  });
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    error.textContent = "";
+    var ok = false;
+    try { ok = await matches(input.value); } catch (e) { ok = false; }
+    if (!ok) {
+      error.textContent = "That password is not correct.";
+      input.select();
+      return;
+    }
+    unlock();
+  });
+})();
+</script>
+</body>
+</html>
