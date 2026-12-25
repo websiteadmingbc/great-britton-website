@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded',()=>{const button=document.querySel
       if (window.clarity) window.clarity('event', 'inquiry_submitted');
       if (window.gtag) window.gtag('event', 'generate_lead', { form: 'main_site_inquiry', came_from: (window.GB_CONTACT && window.GB_CONTACT.source) || 'direct' });
     } catch (err) {
-      setStatus('Something went wrong sending your request. Please call ' + ((window.GB_CONTACT && window.GB_CONTACT.phoneText) || '(510) 432-8461') + '.', 'err');
+      setStatus('Something went wrong sending your request. Please call ' + ((window.GB_CONTACT && window.GB_CONTACT.phoneText) || '(408) 785-0257') + '.', 'err');
     } finally { btn.disabled = false; }
   });
 })();
@@ -75,7 +75,7 @@ document.addEventListener('click', (e) => {
     email: 'dylansimpson@greatbrittongc.com',
     formAction: 'https://formspree.io/f/mkjjzlkv'
   };
-  const MAIN_PHONE_TEXT = '(510) 432-8461';
+  const MAIN_PHONE_TEXT = '(408) 785-0257';
   let fromStart = false;
   try {
     fromStart = /(?:^|;\s*)gb_src=start(?:;|$)/.test(document.cookie);
@@ -374,8 +374,8 @@ document.addEventListener('click', (e) => {
 
   const norm = (s) => (s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
   const title = (s) => s.replace(/\b\w/g, c => c.toUpperCase());
-  const phoneHref = () => (window.GB_CONTACT && window.GB_CONTACT.phoneTel) || 'tel:5104328461';
-  const phoneText = () => (window.GB_CONTACT && window.GB_CONTACT.phoneText) || '(510) 432-8461';
+  const phoneHref = () => (window.GB_CONTACT && window.GB_CONTACT.phoneTel) || 'tel:4087850257';
+  const phoneText = () => (window.GB_CONTACT && window.GB_CONTACT.phoneText) || '(408) 785-0257';
 
   function lookup(raw) {
     const q = norm(raw);
