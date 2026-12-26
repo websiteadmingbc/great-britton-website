@@ -81,10 +81,23 @@ body.model-open{overflow:hidden}
 .total span{display:block;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
 .total strong{display:block;margin-top:8px;font:800 clamp(36px,4vw,52px)/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.4px}
 .total em{display:block;margin-top:8px;font-style:normal;color:var(--muted);font-size:13px}
-.placeholder{background:#171a1b;border:1px solid var(--line);padding:28px 24px}
-.placeholder p{margin:0;color:#c8cbc8;max-width:68ch}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:640px;background:#121416}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #2c2f2e;font-size:15px}
+th{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:800}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0;font-weight:700}
+tbody tr:hover td{background:#191d1e}
 
 .note{margin:16px 0 0;color:#b7bbb8;font-size:14.5px;max-width:78ch}
+.pdf-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 12px}
+.pdf-bar h3{font-size:32px}
+.pdf-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;background:var(--gold);color:#101213;text-decoration:none;font:800 12px/1 "DM Sans",sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid #b4a174}
+.pdf-frame{background:#0e1011;border:1px solid #454034}
+.pdf-frame iframe{display:block;width:100%;height:clamp(640px,78vh,980px);border:0;background:#fff}
 
 footer{border-top:1px solid var(--line);padding:28px 0 36px;color:#8d938f;font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -142,14 +155,14 @@ footer a:hover{text-decoration:underline}
   <main>
     <section class="intro" id="intro">
       <div class="wrap">
-        <div class="eyebrow">Prepared for the property owner</div>
+        <div class="eyebrow">Prepared for Rajat Gupta</div>
         <h1>Your remodel at 668 N Ahwanee Terrace.</h1>
         <p class="lede">This page is the presentation for the master bathroom remodel at your home. It has three parts: a short introduction, an interactive model of the work, and the cost estimate.</p>
         <div class="facts">
           <span class="fact"><b>Walk-in shower</b> where the tub was</span>
           <span class="fact"><b>Whirlpool tub</b> along the right wall</span>
           <span class="fact"><b>72″ vanity</b> with two sinks</span>
-          <span class="fact"><b>Estimate</b> coming soon</span>
+          <span class="fact"><b>December 26, 2026</b> estimate</span>
         </div>
         <div class="steps">
           <article class="step">
@@ -165,10 +178,10 @@ footer a:hover{text-decoration:underline}
           <article class="step">
             <span>03</span>
             <h2>Review the cost</h2>
-            <p>The estimate will be added to this page shortly. Until then, the model shows the scope of the work.</p>
+            <p>The estimate totals $31,750 for labor and rough materials. Labor is $26,825 and rough materials are $4,925. The full PDF is at the bottom of this page.</p>
           </article>
         </div>
-        <p class="note">The model lists items still to confirm, including the shower door, tile, and a few plan notes. Open each area in the model for that list. This presentation is for your review. It is not a contract.</p>
+        <p class="note">The model lists items still to confirm, including the shower door, tile, and a few plan notes. Open each area in the model for that list. Finishes such as tile and the selected fixtures are not included. Building permit and city fees are not included, and this estimate is for your review. It is not a contract.</p>
       </div>
     </section>
 
@@ -191,15 +204,41 @@ footer a:hover{text-decoration:underline}
       <div class="wrap">
         <div class="sec-head">
           <h2>Cost estimate</h2>
-          <p>Master bathroom remodel at 668 N Ahwanee Terrace. The estimate will be posted here shortly.</p>
+          <p>Estimate for 668 N Ahwanee Terrace, Sunnyvale. Prepared December 26, 2026 for Rajat Gupta. Interior remodel of the 83.5 sq ft second-floor master bathroom: new shower, whirlpool tub, double vanity and smart toilet.</p>
         </div>
         <div class="totals">
-          <div class="total main"><span>Estimate total</span><strong>Coming soon</strong><em>Placeholder · not a contract</em></div>
-          <div class="total"><span>Labor</span><strong>—</strong></div>
-          <div class="total"><span>Materials</span><strong>—</strong></div>
+          <div class="total main"><span>Estimate total</span><strong>$31,750</strong><em>Labor and rough materials · not a contract</em></div>
+          <div class="total"><span>Labor</span><strong>$26,825</strong></div>
+          <div class="total"><span>Rough materials</span><strong>$4,925</strong></div>
         </div>
-        <div class="placeholder">
-          <p>The cost estimate is not ready yet. When it is added, this section will show the total, the labor and materials split, and the full estimate.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Trade</th><th class="num">Labor</th><th class="num">Materials</th><th class="num">Total</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Demo</td><td class="num">$3,375</td><td class="num">$50</td><td class="num">$3,425</td></tr>
+              <tr><td>Framing</td><td class="num">$1,525</td><td class="num">$350</td><td class="num">$1,875</td></tr>
+              <tr><td>Plumbing</td><td class="num">$4,675</td><td class="num">$1,225</td><td class="num">$5,900</td></tr>
+              <tr><td>Electrical &amp; ventilation</td><td class="num">$3,800</td><td class="num">$1,175</td><td class="num">$4,975</td></tr>
+              <tr><td>Waterproofing &amp; tile</td><td class="num">$7,825</td><td class="num">$1,350</td><td class="num">$9,175</td></tr>
+              <tr><td>Fixtures (installation only)</td><td class="num">$2,900</td><td class="num">—</td><td class="num">$2,900</td></tr>
+              <tr><td>Drywall &amp; paint</td><td class="num">$2,225</td><td class="num">$400</td><td class="num">$2,625</td></tr>
+              <tr><td>Waste &amp; cleanup</td><td class="num">$500</td><td class="num">$375</td><td class="num">$875</td></tr>
+              <tr><td>Estimate total</td><td class="num">$26,825</td><td class="num">$4,925</td><td class="num">$31,750</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">This estimate covers labor and rough materials: framing lumber, pipe and fittings, shower valve and drain, wiring, backerboard, waterproofing, setting materials and drywall. Finishes are not included: tile and the selected fixtures (vanity, smart toilet, whirlpool tub, shower panel, shower door, niche cabinet), the pendant light and accessories are priced as installation only. Not included: building permit and city fees, and any fire permit if the house has fire sprinklers. Next step: once the estimate is approved, we'll prepare a formal contract with a payment schedule tied to project milestones. This estimate is for review and is not a contract.</p>
+        <div class="pdf-bar">
+          <h3>Full estimate</h3>
+          <div class="pdf-actions">
+            <a class="btn" id="pdf-download" download="Ahwanee Terrace Cost Estimate.pdf">Download PDF</a>
+            <a class="btn ghost" id="pdf-open" target="_blank" rel="noopener">Open in a new tab</a>
+          </div>
+        </div>
+        <div class="pdf-frame">
+          <iframe id="pdf-frame" title="Ahwanee Terrace cost estimate PDF"></iframe>
         </div>
       </div>
     </section>
@@ -236,6 +275,9 @@ footer a:hover{text-decoration:underline}
     opened = true;
     try { sessionStorage.setItem(KEY, "ok"); } catch (e) {}
     if (firstOpen) {
+      document.getElementById("pdf-frame").src = "estimate.pdf?v=20261226";
+      document.getElementById("pdf-download").href = "estimate.pdf?v=20261226";
+      document.getElementById("pdf-open").href = "estimate.pdf?v=20261226";
       gate.hidden = true;
       page.hidden = false;
     }
