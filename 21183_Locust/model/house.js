@@ -112,7 +112,7 @@ const drain = (r, x, z) => put(r, grp(box(.36, .02, .36, M.metal, x, .05, z, .00
 {
   const r = room('hall', 1152, 600, -Math.PI / 2, 6.625, 7.646, 7.98), { W, D } = r, tx = W - 2.66, tz = 4.896, ex = 3.042;
   const L = face(r, 'left', 0, D, 0, -1, D), B = face(r, 'back', 0, 0, 1, 0, W), Rr = face(r, 'right', W, 0, 0, 1, tz), Rt = face(r, 'ret', W, tz, -1, 0, W - ex, 'front'), E = face(r, 'entry', ex, tz, 0, 1, D - tz, 'right'), F = face(r, 'front', ex, D, -1, 0, ex), fl = floorFace(r);
-  const win = [.18, 3.7, 2.79, 6.6], dr = [.38, 0, 2.72, 6.7], miss = [ex, 0, W, D - tz], pan = [tx, D - tz, W, D];
+  const win = [.18, 3.7, 2.79, 6.6], dr = [.38, 0, 2.72, 6.7], miss = [ex, 0, W, D - tz];
   skin(L, [], [], M.oldPaint); skin(B, [win], [win], M.oldPaint); skin(Rr, [], [], M.oldPaint); skin(Rt, [], [], M.oldPaint); skin(E, [], [], M.oldPaint); skin(F, [dr], [dr], M.oldPaint);
   subfloor(fl, [0, 0, W, D], [miss]); oldFloor(fl, [0, 0, tx, D], [miss], 1, M.vinyl, M.oldGrout); newTile(fl, 'floor', [0, 0, tx, D], [miss], [.62, .70]);
   on(B, grp(windowUnit(2.61, 2.9, 0, .85), casing(2.61, 2.9, 0, M.trim, .2, true)), 1.485, 3.7, { side: 'back' });
@@ -134,10 +134,11 @@ const drain = (r, x, z) => put(r, grp(box(.36, .02, .36, M.metal, x, .05, z, .00
   // rough-in
   pipes(r, [.30, .42], [[[[W - .4, .07, 2.4], [2.2, .07, 2.4], [1.1, .07, 2.6], [1.1, .07, 1.3]], M.drain, .12], [[[.06, .07, 4.3], [1.1, .07, 4.0], [1.1, .07, 2.6]], M.drain, .07],
     [[[.02, 1.8, 1.3], [.02, 1.8, 4.6], [.02, 2.1, 4.6]], M.pex2], [[[.02, 1.6, 3], [.02, 1.6, 4.3], [.02, 2.1, 4.3]], M.pex1], [[[5.3, .4, tz - .02], [5.3, 6.7, tz - .02]], M.pex2], [[[5.15, .4, tz - .02], [5.15, 3.8, tz - .02]], M.pex1]]);
-  // new
-  newTile(fl, 'pan', pan, [], [.60, .64]); newTile(Rr, 'wall', [0, 0, tz, r.H], [], [.55, .63]); newTile(B, 'wall', [tx, 0, W, r.H], [], [.58, .66]); newTile(Rt, 'wall', [0, 0, 2.66, r.H], [], [.58, .66]);
-  curb(r, tx - .17, 0, tx + .17, tz); drain(r, W - 1.33, 2.4);
-  const g = showerGlass(tz - .06, 6.2, 1, 2.35); g.rotation.y = -Math.PI / 2; g.position.set(tx, .37, tz / 2); put(r, g, r.g, { in: [.91, .96], solid: 1 });
+  // new: tub and shower stay in the same alcove
+  newTile(Rr, 'wall', [0, 0, tz, r.H], [], [.55, .63]); newTile(B, 'wall', [tx, 0, W, r.H], [], [.58, .66]); newTile(Rt, 'wall', [0, 0, 2.66, r.H], [], [.58, .66]);
+  const tubNew = grp(slabHole(2.66, 4.88, .12, 0, 0, 1.02, 2.1, 5, M.china, 1.28), loft([{ y: 1.39, a: 1.03, b: 2.11, n: 5 }, { y: 1.1, a: .96, b: 2.0, n: 4.5 }, { y: .35, a: .82, b: 1.75, n: 4 }, { y: .25, a: .6, b: 1.4, n: 4 }], M.china, { capTop: true }), box(.1, 1.3, 4.88, M.china, -1.28, 0, 0, .03));
+  tubNew.position.set(tx + 1.33, 0, tz / 2); put(r, tubNew, r.g, { in: [.78, .84], solid: 1 });
+  const g = showerGlass(tz - .06, 5.2, 1, 2.35); g.rotation.y = -Math.PI / 2; g.position.set(tx, 1.32, tz / 2); put(r, g, r.g, { in: [.91, .96], solid: 1 });
   on(Rt, showerSet(), 1.33, 0, { side: 'front', in: [.86, .90] });
   on(L, vanityNew(3.4, 1.55), 3.34, 0, { in: [.78, .84], solid: 1 }); on(L, toilet(), 6.3, 0, { in: [.82, .87], solid: 1 });
   on(L, mirrorNew(2.8, 2.9), 3.34, 3.5, { side: 'left', in: [.87, .91] }); on(L, lightBar(2.2), 3.34, 6.8, { side: 'left', in: [.89, .93] });

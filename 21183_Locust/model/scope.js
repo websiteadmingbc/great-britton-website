@@ -14,15 +14,15 @@ const SCOPE = {
       ['Permits', 'A third bathroom, moved plumbing and an outdoor laundry may need city approval. To be checked before work starts.']]
   },
   hall: {
-    tab: 'Hallway bath', h: 'Hallway bath', lead: 'Same layout. The tub becomes a standing shower with a tile floor and clear glass.', size: '7′ 7¾″ × 6′ 7½″, L-shaped, 7′ 11¾″ ceiling',
-    pin: 'Tub becomes a shower',
+    tab: 'Hallway bath', h: 'Hallway bath', lead: 'Same layout. A new tub and shower go in the same alcove, with tile walls and clear glass.', size: '7′ 7¾″ × 6′ 7½″, L-shaped, 7′ 11¾″ ceiling',
+    pin: 'New tub and shower',
     out: ['Bathtub and framed sliding doors', 'Old vanity, wall mirror and strip light', 'Floor covering, tub-surround tile and paint'],
-    in: ['Standing shower in the tub’s spot, about 4′ 10″ long', 'Tile shower floor and walls, clear glass front', 'New vanity, mirror, light and fixtures', 'New floor tile and paint'],
+    in: ['New tub in the same spot, about 4′ 10″ long', 'Shower over the tub, with tile walls and clear glass', 'New vanity, mirror, light and fixtures', 'New floor tile and paint'],
     stay: ['Vanity, toilet, door and window keep their places'],
-    expect: 'No more stepping over a tub wall. Clear glass in place of frosted panels lets the window light reach the whole room.',
-    cap: ['The tub sits behind frosted sliding doors', 'Tub, doors, vanity and flooring come out', 'Pipes are set for a shower instead of a tub', 'Walls are closed and the shower is waterproofed', 'Shower and floor tile go in, then paint', 'Vanity, toilet, mirror, light and glass', 'Same layout, with a standing shower'],
+    expect: 'The tub stays in the shower area. Clear glass in place of frosted panels lets the window light reach the whole room.',
+    cap: ['The tub sits behind frosted sliding doors', 'Tub, doors, vanity and flooring come out', 'Pipes are set for the new tub and shower', 'Walls are closed and the tub surround is waterproofed', 'Tub-surround tile and floor tile go in, then paint', 'New tub, vanity, toilet, mirror, light and glass', 'Same layout, with a new tub and shower'],
     pics: [['hall-1', 'From the entry: vanity, toilet and tub', [1.75, 5.5, 6.3], [2.5, 2.9, 0]], ['hall-2', 'Looking back at the door', [2.5, 5.4, 1.1], [2.0, 4.1, 7.6]], ['hall-3', 'The tub and its sliding doors', [1.3, 5.3, 1.7], [5.4, 3.1, 3.0]]],
-    labels: [['b', [5.3, 3, 2.4], 'Tub'], ['b', [.8, 3.4, 3.3], 'Old vanity'], ['a', [5.3, 4.2, 2.4], 'Shower, 4′ 10″ long'], ['a', [.8, 3.4, 3.3], 'New vanity, same spot'], ['a', [1.1, 2.9, 1.2], 'Toilet, same spot']]
+    labels: [['b', [5.3, 3, 2.4], 'Tub'], ['b', [.8, 3.4, 3.3], 'Old vanity'], ['a', [5.3, 3.2, 2.4], 'New tub, same spot'], ['a', [.8, 3.4, 3.3], 'New vanity, same spot'], ['a', [1.1, 2.9, 1.2], 'Toilet, same spot']]
   },
   master: {
     tab: 'Master bath', h: 'Master bath', lead: 'A new layout. The shower moves to the back left corner, the vanity crosses the room, and the door shifts about 14 inches.', size: '7′ 2″ × 7′ ½″, 8′ ½″ ceiling',
