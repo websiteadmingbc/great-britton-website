@@ -85,10 +85,23 @@ body.model-open{overflow:hidden}
 .total span{display:block;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
 .total strong{display:block;margin-top:8px;font:800 clamp(36px,4vw,52px)/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.4px}
 .total em{display:block;margin-top:8px;font-style:normal;color:var(--muted);font-size:13px}
-.placeholder{background:#171a1b;border:1px solid var(--line);padding:28px 24px}
-.placeholder p{margin:0;color:#c8cbc8;max-width:68ch}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:640px;background:#121416}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #2c2f2e;font-size:15px}
+th{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:800}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0;font-weight:700}
+tbody tr:hover td{background:#191d1e}
 
 .note{margin:16px 0 0;color:#b7bbb8;font-size:14.5px;max-width:78ch}
+.pdf-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 12px}
+.pdf-bar h3{font-size:32px}
+.pdf-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;background:var(--gold);color:#101213;text-decoration:none;font:800 12px/1 "DM Sans",sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid #b4a174}
+.pdf-frame{background:#0e1011;border:1px solid #454034}
+.pdf-frame iframe{display:block;width:100%;height:clamp(640px,78vh,980px);border:0;background:#fff}
 
 footer{border-top:1px solid var(--line);padding:28px 0 36px;color:#8d938f;font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -156,7 +169,7 @@ footer a:hover{text-decoration:underline}
               <span class="fact"><b>2 baths</b> renewed</span>
               <span class="fact"><b>Third bath</b> in the laundry room</span>
               <span class="fact"><b>Laundry</b> moved to the patio</span>
-              <span class="fact"><b>Estimate</b> coming soon</span>
+              <span class="fact"><b>December 26, 2026</b> estimate</span>
             </div>
           </div>
           <figure class="site-photo">
@@ -178,10 +191,10 @@ footer a:hover{text-decoration:underline}
           <article class="step">
             <span>03</span>
             <h2>Review the cost</h2>
-            <p>The estimate will be added to this page shortly. Until then, the model shows the scope of the work.</p>
+            <p>The estimate totals $137,250. Labor is $110,150 and materials are $27,100. The full PDF is at the bottom of this page.</p>
           </article>
         </div>
-        <p class="note">The model lists a few items still to confirm, including finishes, toilets, and permits. Open each room in the model for that list. This presentation is for your review. It is not a contract.</p>
+        <p class="note">The model lists a few items still to confirm, including finishes, toilets, and permits. Open each room in the model for that list. Tile, vanities and fixtures have not been chosen yet. Building permit and city fees are not included, and this estimate is for your review. It is not a contract.</p>
       </div>
     </section>
 
@@ -204,15 +217,39 @@ footer a:hover{text-decoration:underline}
       <div class="wrap">
         <div class="sec-head">
           <h2>Cost estimate</h2>
-          <p>Bathroom remodel at 21183 Locust Street. The estimate will be posted here shortly.</p>
+          <p>Estimate for 21183 Locust Street. Prepared December 26, 2026. Remodel the hallway and master baths, turn the laundry room into a third full bath, and move the laundry to a small patio cover.</p>
         </div>
         <div class="totals">
-          <div class="total main"><span>Estimate total</span><strong>Coming soon</strong><em>Placeholder · not a contract</em></div>
-          <div class="total"><span>Labor</span><strong>—</strong></div>
-          <div class="total"><span>Materials</span><strong>—</strong></div>
+          <div class="total main"><span>Estimate total</span><strong>$137,250</strong><em>Not a contract</em></div>
+          <div class="total"><span>Labor</span><strong>$110,150</strong></div>
+          <div class="total"><span>Materials</span><strong>$27,100</strong></div>
         </div>
-        <div class="placeholder">
-          <p>The cost estimate is not ready yet. When it is added, this section will show the total, the labor and materials split, and the full estimate.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Trade</th><th class="num">Labor</th><th class="num">Materials</th><th class="num">Total</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Permits &amp; general</td><td class="num">$6,100</td><td class="num">—</td><td class="num">$6,100</td></tr>
+              <tr><td>Hallway bath</td><td class="num">$24,250</td><td class="num">$6,300</td><td class="num">$30,550</td></tr>
+              <tr><td>Master bath</td><td class="num">$30,250</td><td class="num">$7,500</td><td class="num">$37,750</td></tr>
+              <tr><td>Laundry to full bath</td><td class="num">$31,700</td><td class="num">$7,850</td><td class="num">$39,550</td></tr>
+              <tr><td>Patio laundry cover</td><td class="num">$17,850</td><td class="num">$3,650</td><td class="num">$21,500</td></tr>
+              <tr><td>Waste &amp; cleanup</td><td class="num">—</td><td class="num">$1,800</td><td class="num">$1,800</td></tr>
+              <tr><td>Estimate total</td><td class="num">$110,150</td><td class="num">$27,100</td><td class="num">$137,250</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Finishes: Tile, vanities and fixtures haven't been chosen yet. Material prices are based on a placeholder look and will be updated after selections. Room sizes come from the floor plan and will be confirmed with field measurements. Not included: building permit and city fees, and the washer and dryer. Next step: once the estimate is approved, we'll prepare a formal contract with a payment schedule tied to project milestones. This estimate is for review and is not a contract.</p>
+        <div class="pdf-bar">
+          <h3>Full estimate</h3>
+          <div class="pdf-actions">
+            <a class="btn" id="pdf-download" download="Locust Street Cost Estimate.pdf">Download PDF</a>
+            <a class="btn ghost" id="pdf-open" target="_blank" rel="noopener">Open in a new tab</a>
+          </div>
+        </div>
+        <div class="pdf-frame">
+          <iframe id="pdf-frame" title="Locust Street cost estimate PDF"></iframe>
         </div>
       </div>
     </section>
@@ -250,6 +287,9 @@ footer a:hover{text-decoration:underline}
     try { sessionStorage.setItem(KEY, "ok"); } catch (e) {}
     if (firstOpen) {
       document.getElementById("site-photo").src = "model/photos/hall-1.jpg";
+      document.getElementById("pdf-frame").src = "estimate.pdf?v=20261226";
+      document.getElementById("pdf-download").href = "estimate.pdf?v=20261226";
+      document.getElementById("pdf-open").href = "estimate.pdf?v=20261226";
       gate.hidden = true;
       page.hidden = false;
     }
